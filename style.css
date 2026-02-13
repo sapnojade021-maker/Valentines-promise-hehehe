@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    text-align: center;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 250px;
+    height: 160px;
+    background: #ff6f91;
+    margin: auto;
+    cursor: pointer;
+    transition: 0.6s;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ff8fab;
+    transform-origin: top;
+    transition: transform 0.6s;
+}
+
+.letter {
+    position: absolute;
+    width: 220px;
+    height: 140px;
+    background: white;
+    top: 10px;
+    left: 15px;
+    padding: 15px;
+    box-sizing: border-box;
+    transform: translateY(40px);
+    transition: 0.6s;
+    opacity: 0;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-60px);
+    opacity: 1;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c9184a;
+}
+
+/* Flowers */
+.flowers {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.flower {
+    position: relative;
+}
+
+.petals {
+    width: 50px;
+    height: 50px;
+    background: pink;
+    border-radius: 50%;
+    position: relative;
+}
+
+.petals::before,
+.petals::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: pink;
+    border-radius: 50%;
+}
+
+.petals::before {
+    top: -25px;
+    left: 0;
+}
+
+.petals::after {
+    top: 0;
+    left: -25px;
+}
+
+.center {
+    width: 25px;
+    height: 25px;
+    background: gold;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.stem {
+    width: 6px;
+    height: 60px;
+    background: green;
+    margin: auto;
+}
